@@ -304,7 +304,7 @@ export default function JobFitAnalyzerPage() {
           </p>
         </div>
 
-        {/* ---- Input panels ---- */}
+       {/* ---- Input panels ---- */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Job Description */}
           <div className="rounded-[16px] border border-[#edf0e8] bg-white p-6 shadow-sm flex flex-col gap-3">
@@ -322,6 +322,11 @@ export default function JobFitAnalyzerPage() {
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
             />
+            <div className="flex justify-end">
+              <span className="text-xs text-[#6b7280]">
+                {jobDescription.length} characters
+              </span>
+            </div>
           </div>
 
           {/* CV */}
@@ -340,6 +345,11 @@ export default function JobFitAnalyzerPage() {
               value={cv}
               onChange={(e) => setCv(e.target.value)}
             />
+            <div className="flex justify-end">
+              <span className="text-xs text-[#6b7280]">
+                {cv.length} characters
+              </span>
+            </div>
           </div>
         </div>
 
