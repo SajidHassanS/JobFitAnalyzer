@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Root font-size bump (~12.5% larger than browser default 16px) ── */
+/* This scales ALL rem-based Tailwind text classes (text-sm, text-base, etc.) */
+/* Navbar / footer use hardcoded px values and are intentionally unaffected. */
+html {
+  font-size: 18px;
+}
+
+/* ── Brand Colors (mirrors neenja-website globals.css) ── */
+:root {
+  /* Primary */
+  --color-primary: #90b200;
+  --color-primary-green: #90b200;
+  --color-accent-green: #a4ca01;
+  --color-lime: #d0e770;
+  --color-dark-green: #2f3a0f;
+
+  /* Neutrals */
+  --color-dark: #1f2740;
+  --color-black: #111827;
+  --color-black-soft: #2f2f2f;
+  --color-white: #ffffff;
+  --color-white-soft: #f8f8f8;
+
+  /* Greys */
+  --color-muted: #6b7280;
+  --color-muted-light: #9ca3af;
+  --color-grey: #d9dde3;
+  --color-grey-soft: #f5f5f5;
+  --color-grey-softest: #fafafa;
+
+  /* Surfaces */
+  --color-background: #f5f5f5;
+  --color-surface: #fafbf7;
+  --color-surface-soft: #f8f8fa;
+  --color-primary-light: #f5f8ed;
+  --color-card: #fbfcef;
+
+  /* Borders */
+  --color-border: #edf0e8;
+  --color-border-alt: #e5e7d8;
+  --color-input: #e5e7d8;
+
+  /* Semantic */
+  --color-secondary: #edf2d2;
+  --color-muted-bg: #f5f7eb;
+
+  /* Radius */
+  --radius: 12px;
+}
+
+/* ── Font ── */
+body {
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--color-background);
+  color: var(--color-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button, input, textarea, select {
+  transition: all 0.15s ease;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-primary-light); border-radius: 9999px; }
+::-webkit-scrollbar-thumb { background: #d1d8c4; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+/* ── Animations ── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out both;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.4s ease-out both;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.delay-1 { animation-delay: 100ms; }
+.delay-2 { animation-delay: 200ms; }
+.delay-3 { animation-delay: 300ms; }
+.delay-4 { animation-delay: 400ms; }
